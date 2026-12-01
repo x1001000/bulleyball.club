@@ -33,7 +33,7 @@ window.BBG_I18N = {
     "ui.serveHint.touch": "按住螢幕右半邊發球，放開出手",
     "guide.move": "左半邊\n拖曳移動",
     "guide.act": "右半邊\n按住蓄力・放開出手",
-    "guide.rotate": "建議橫拿手機，雙手操控更順手",
+    "guide.rotate": "建議橫拿手機：拇指在兩側操作，不擋住球場",
     "ui.landscape": "橫放手機玩起來更順",
 
     "title.kicker": "鬥牛排球 ・ 前導模擬訓練場",
@@ -129,7 +129,7 @@ window.BBG_I18N = {
     "ui.serveHint.touch": "Hold the right half of the screen to serve, release to hit",
     "guide.move": "Left half\ndrag to move",
     "guide.act": "Right half\nhold to load, release to hit",
-    "guide.rotate": "Turn your phone sideways: easier with two thumbs",
+    "guide.rotate": "Turn sideways: thumbs on the sides, court stays clear",
     "ui.landscape": "Turn your phone sideways for a better view",
 
     "title.kicker": "Bulleyball · Training simulator",
