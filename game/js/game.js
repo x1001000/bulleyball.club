@@ -970,11 +970,19 @@
     clearTimeout(guideTimer);
     guideTimer = setTimeout(function () { guideEl.hidden = true; }, 6000);
   }
-  gameEl.addEventListener("touchstart", function () { if (!guideEl.hidden) { guideEl.hidden = true; } }, { passive: true });
+  /* and, when the phone is upright, suggest turning it sideways (CSS shows it only in portrait) */
+  var rotEl = $("rotatetip"), rotTimer = null;
+  function showRotateTip() {
+    if (!touchUI) return;
+    rotEl.hidden = false;
+    clearTimeout(rotTimer);
+    rotTimer = setTimeout(function () { rotEl.hidden = true; }, 6000);
+  }
+  gameEl.addEventListener("touchstart", function () { guideEl.hidden = true; rotEl.hidden = true; }, { passive: true });
 
   function act1() {
     resetCourt(); S.mode = "tut";
-    showTouchGuide();
+    showTouchGuide(); showRotateTip();
     var h = human(), a2 = S.players[1], b1 = S.players[2], b2 = S.players[3];
     h.x = -6.2; h.z = 0.4; a2.x = a2.tx = -8.4; a2.z = a2.tz = -4.0; a2.frozen = true;
     b1.x = b1.tx = 1.6; b1.z = b1.tz = 0; b2.x = b2.tx = 6.4; b2.z = b2.tz = 1.5;
@@ -1107,6 +1115,7 @@
     $("target").textContent = target;
     syncScore(); syncShieldHud();
     showScreen(null); $("hud").hidden = false;
+    showRotateTip();
     S.hook = function (ev, d) {
       if (ev === "miss") { /* nobody got there: the ball just keeps falling */ }
     };

@@ -211,17 +211,14 @@ body.touch .keys.desk { display: none; }
   color: #fff; background: rgba(0, 0, 16, .75); border: 3px solid var(--edge); padding: 8px 12px;
 }
 
-/* phones held upright: suggest turning sideways (title card and touch guide) */
+/* phones held upright: suggest turning sideways when training or a match starts */
 .rotate-tip { display: none; }
 @media (orientation: portrait) {
-  body.touch .rotate-tip {
-    display: block; margin: 1em auto 0;
+  body.touch .rotate-tip:not([hidden]) {
+    display: block; position: absolute; left: 50%; top: 42%; transform: translateX(-50%);
+    margin: 0; padding: 6px 12px; white-space: nowrap; z-index: 9; pointer-events: none;
     font-weight: 900; font-size: .9rem; color: var(--accent-2);
-  }
-  body.touch .rotate-tip::before { content: "⟲ "; }
-  body.touch .touchguide .rotate-tip {
-    position: absolute; left: 50%; top: 42%; transform: translateX(-50%);
-    margin: 0; white-space: nowrap; padding: 6px 12px;
     background: rgba(0, 0, 16, .75); border: 3px solid var(--edge);
   }
+  body.touch .rotate-tip::before { content: "⟲ "; }
 }
