@@ -104,10 +104,10 @@ a { color: inherit; }
   image-rendering: pixelated;
   transition: transform .06s steps(2), box-shadow .06s steps(2), background-color .2s;
 }
-.pixel-btn:hover { background: var(--accent-2); color: #17151f; }
+@media (hover: hover) { .pixel-btn:hover { background: var(--accent-2); color: #17151f; } }
 .pixel-btn:active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--shadow); }
 .pixel-btn.primary { background: var(--accent); color: #fff; }
-.pixel-btn.primary:hover { background: var(--accent-2); color: #17151f; }
+@media (hover: hover) { .pixel-btn.primary:hover { background: var(--accent-2); color: #17151f; } }
 .pixel-btn.small { padding: .6em .8em; font-size: .6rem; box-shadow: 3px 3px 0 var(--shadow); }
 .pixel-btn.small:active { transform: translate(3px, 3px); }
 

@@ -52,10 +52,13 @@ body {
   transition: transform .06s steps(2), box-shadow .06s steps(2), background-color .2s;
 }
 [lang="en"] .pixel-btn { font-size: .62rem; }
-.pixel-btn:hover, .pixel-btn:focus-visible { background: var(--accent-2); color: #17151f; outline: none; }
+/* hover only where there is a real mouse: on phones a tap leaves :hover stuck until the next tap elsewhere */
+.pixel-btn:focus-visible { background: var(--accent-2); color: #17151f; outline: none; }
+@media (hover: hover) { .pixel-btn:hover { background: var(--accent-2); color: #17151f; } }
 .pixel-btn:active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--shadow); }
 .pixel-btn.primary { background: var(--accent); color: #fff; }
-.pixel-btn.primary:hover, .pixel-btn.primary:focus-visible { background: var(--accent-2); color: #17151f; }
+.pixel-btn.primary:focus-visible { background: var(--accent-2); color: #17151f; }
+@media (hover: hover) { .pixel-btn.primary:hover { background: var(--accent-2); color: #17151f; } }
 .pixel-btn.small { padding: .5em .75em; min-height: 36px; font-size: .7rem; box-shadow: 3px 3px 0 var(--shadow); }
 [lang="en"] .pixel-btn.small { font-size: .55rem; }
 
@@ -206,4 +209,19 @@ body.touch .keys.desk { display: none; }
 .touchguide .half span {
   white-space: pre-line; text-align: center; font-weight: 900; font-size: 1rem; line-height: 1.5;
   color: #fff; background: rgba(0, 0, 16, .75); border: 3px solid var(--edge); padding: 8px 12px;
+}
+
+/* phones held upright: suggest turning sideways (title card and touch guide) */
+.rotate-tip { display: none; }
+@media (orientation: portrait) {
+  body.touch .rotate-tip {
+    display: block; margin: 1em auto 0;
+    font-weight: 900; font-size: .9rem; color: var(--accent-2);
+  }
+  body.touch .rotate-tip::before { content: "⟲ "; }
+  body.touch .touchguide .rotate-tip {
+    position: absolute; left: 50%; top: 42%; transform: translateX(-50%);
+    margin: 0; white-space: nowrap; padding: 6px 12px;
+    background: rgba(0, 0, 16, .75); border: 3px solid var(--edge);
+  }
 }
