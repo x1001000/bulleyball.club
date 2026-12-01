@@ -38,6 +38,7 @@ body {
   image-rendering: pixelated; image-rendering: crisp-edges;
   display: block;
 }
+#cv.smooth { image-rendering: auto; }
 
 /* ---------- buttons (same look as the homepage) ---------- */
 .pixel-btn {

@@ -6,6 +6,8 @@ window.BBG_I18N = {
   zh: {
     "meta.title": "鬥牛盾：劍潭 ｜ 鬥牛排球",
     "ui.lang": "中／EN",
+    "ui.view3d": "3D 畫面",
+    "ui.viewPixel": "像素畫面",
     "ui.skip": "跳過",
     "ui.next": "繼續",
     "ui.home": "回首頁",
@@ -89,6 +91,8 @@ window.BBG_I18N = {
   en: {
     "meta.title": "Bulleyball Shield: Jiantan | Bulleyball",
     "ui.lang": "中／EN",
+    "ui.view3d": "3D view",
+    "ui.viewPixel": "Pixel view",
     "ui.skip": "Skip",
     "ui.next": "Next",
     "ui.home": "Home",

@@ -37,6 +37,8 @@
     html.setAttribute("data-lang", lang);
     document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
     document.title = t("meta.title");
+    var vb = $("btn-view");
+    if (vb) vb.textContent = t(view === "3d" ? "ui.viewPixel" : "ui.view3d");
     if (S && S.promptKey) setPrompt(S.promptKey);
     if (S && S.storyIdx >= 0) showStoryCard(S.storyIdx);
     try { localStorage.setItem("bb-lang", lang); } catch (e) {}
@@ -53,7 +55,16 @@
 
   /* ------------------------------------------------------------ state */
   var canvas = $("cv");
-  var R3 = E.create(canvas);
+  /* two renderers share one game: the pixel one (engine.js, the homepage
+     look) and a real-3D one (engine3.js on three.js). A canvas can hold
+     only one kind of context, so switching reloads the page. */
+  var view = "pixel";
+  try {
+    var qv = new URLSearchParams(location.search).get("view");
+    view = qv || localStorage.getItem("bbg-view") || "pixel";
+  } catch (e) {}
+  if (view !== "3d") view = "pixel";
+  var R3 = null;
   var touchUI = window.matchMedia("(pointer: coarse)").matches;
 
   var S = {
@@ -572,7 +583,8 @@
     S.players.forEach(function (p) {
       if (p.human && (S.mode === "match" || S.mode === "tut")) {
         if (p.jt < 0 && !(S.awaitServe === p)) {
-          var spd = p.charging ? 2.2 : 5.8;
+          /* while loading a spike the arrows aim the hit, so the player plants */
+          var spd = p.charging ? 0 : 5.8;
           var nx = p.x + input.x * spd * dt, nz = p.z + input.z * spd * dt;
           p.speed = Math.hypot(input.x, input.z) * spd;
           p.x = nx; p.z = nz;
@@ -806,6 +818,8 @@
   function resize() {
     var r = gameEl.getBoundingClientRect();
     var asp = r.width / Math.max(1, r.height);
+    if (!R3) return;
+    if (view === "3d") { R3.resize(Math.round(r.width), Math.round(r.height)); return; }
     /* twice the homepage's pixel density: still pixel art, but sharper */
     if (asp >= 1) R3.resize(Math.min(1040, Math.round(432 * asp)), 432);
     else R3.resize(480, Math.min(1040, Math.round(480 / asp)));
@@ -1011,7 +1025,7 @@
         else later(1.8, function () { act2(true); });
         return true;
       }
-      if (ev === "miss") { later(0.1, function () { endRally("B", "call.drop", "B"); }); }
+      if (ev === "miss" && d && d.team === "A") { later(0.1, function () { endRally("B", "call.drop", "B"); }); }
     };
   }
 
@@ -1046,7 +1060,7 @@
         } else later(1.8, function () { act3(Math.max(1, stage)); });
         return true;
       }
-      if (ev === "miss") { later(0.1, function () { endRally("B", "call.drop", "B"); }); }
+      if (ev === "miss" && d && d.team === "A") { later(0.1, function () { endRally("B", "call.drop", "B"); }); }
     };
   }
 
@@ -1099,11 +1113,35 @@
   $("btn-quit").addEventListener("click", function () { S.paused = false; toTitle(); });
   $("btn-skip-tut").addEventListener("click", function () { if (S.mode === "tut") pick(); });
 
+  $("btn-view").addEventListener("click", function () {
+    var next = view === "3d" ? "pixel" : "3d";
+    try { localStorage.setItem("bbg-view", next); } catch (e) {}
+    location.search = "?view=" + next;
+  });
+
+  function boot() {
+    if (view === "3d" && window.BBEngine3) R3 = window.BBEngine3.create(canvas);
+    if (!R3) { view = "pixel"; R3 = E.create(canvas); }   /* no WebGL: fall back */
+    canvas.classList.toggle("smooth", view === "3d");
+    $("btn-view").textContent = t(view === "3d" ? "ui.viewPixel" : "ui.view3d");
+    resize();
+    toTitle();
+    requestAnimationFrame(frame);
+  }
   document.body.classList.toggle("touch", touchUI);
   applyLang();
-  resize();
-  toTitle();
-  requestAnimationFrame(frame);
+  if (view === "3d") {
+    /* load three.js only when the 3D view is wanted */
+    var s1 = document.createElement("script");
+    s1.src = "vendor/three-0.160.1.min.js";
+    s1.onload = function () {
+      var s2 = document.createElement("script");
+      s2.src = "js/engine3.js"; s2.onload = boot; s2.onerror = boot;
+      document.head.appendChild(s2);
+    };
+    s1.onerror = boot;
+    document.head.appendChild(s1);
+  } else boot();
 
   /* for automated checks */
   window.BBGame = { S: S, tick: function (sec) { for (var k = 0; k < sec * 60; k++) update(1 / 60); render(0); }, startMatch: startMatch, startTutorial: startTutorial, startStory: startStory, storyScene: storyScene, pick: pick };
