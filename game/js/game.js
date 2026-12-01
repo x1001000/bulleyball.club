@@ -119,7 +119,9 @@
   }
   function setPrompt(key) {
     S.promptKey = key;
-    promptEl.textContent = key ? t(key) : "";
+    /* phones get their own wording where the controls differ */
+    var k = key && touchUI && (DICT[lang] || DICT.zh)[key + ".touch"] !== undefined ? key + ".touch" : key;
+    promptEl.textContent = k ? t(k) : "";
     promptEl.classList.toggle("show", !!key);
   }
   function syncScore() {
@@ -960,8 +962,19 @@
   }
   function headline(key) { showCall(key); callTimer = 2.2; }
 
+  /* on phones, outline the two halves of the screen until the first touch */
+  var guideEl = $("touchguide"), guideTimer = null;
+  function showTouchGuide() {
+    if (!touchUI) return;
+    guideEl.hidden = false;
+    clearTimeout(guideTimer);
+    guideTimer = setTimeout(function () { guideEl.hidden = true; }, 6000);
+  }
+  gameEl.addEventListener("touchstart", function () { if (!guideEl.hidden) { guideEl.hidden = true; } }, { passive: true });
+
   function act1() {
     resetCourt(); S.mode = "tut";
+    showTouchGuide();
     var h = human(), a2 = S.players[1], b1 = S.players[2], b2 = S.players[3];
     h.x = -6.2; h.z = 0.4; a2.x = a2.tx = -8.4; a2.z = a2.tz = -4.0; a2.frozen = true;
     b1.x = b1.tx = 1.6; b1.z = b1.tz = 0; b2.x = b2.tx = 6.4; b2.z = b2.tz = 1.5;
@@ -1024,7 +1037,7 @@
     b1.x = b1.tx = 6.4; b1.z = b1.tz = -2; b2.x = b2.tx = 6.2; b2.z = b2.tz = 2;
     b1.frozen = b2.frozen = true;
     S.ai.A = false; S.ai.B = false;
-    if (!retry) headline("tut.2.h");
+    if (!retry) { headline("tut.2.h"); showTouchGuide(); }
     setPrompt(retry ? "tut.2.miss" : "tut.2.a");
     S.ball.show = true; S.ball.p = [-2.4, 1.3, -0.1];
     later(retry ? 1.6 : 2.6, function () {
