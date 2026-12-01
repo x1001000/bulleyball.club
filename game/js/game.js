@@ -37,6 +37,8 @@
     html.setAttribute("data-lang", lang);
     document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
     document.title = t("meta.title");
+    var sb = $("btn-sound");
+    if (sb && window.BBAudio) sb.textContent = t(A.isMuted() ? "ui.soundOff" : "ui.soundOn");
     var vb = $("btn-view");
     if (vb) vb.textContent = t(view === "3d" ? "ui.viewPixel" : "ui.view3d");
     if (S && S.promptKey) setPrompt(S.promptKey);
@@ -61,11 +63,14 @@
   var view = "pixel";
   try {
     var qv = new URLSearchParams(location.search).get("view");
-    view = qv || localStorage.getItem("bbg-view") || "pixel";
-  } catch (e) {}
-  if (view !== "3d") view = "pixel";
+    view = qv || localStorage.getItem("bbg-view") || "3d";
+  } catch (e) { view = "3d"; }
+  if (view !== "pixel") view = "3d";
   var R3 = null;
   var touchUI = window.matchMedia("(pointer: coarse)").matches;
+
+  var A = window.BBAudio || { play: function () {}, music: function () {}, isMuted: function () { return true; }, setMuted: function () {} };
+  function sfx(n) { if (!S.quiet) A.play(n); }
 
   var S = {
     mode: "title", time: 0, hitstop: 0, tint: 0,
@@ -133,6 +138,7 @@
     if (S.shieldOn[team] === on) return;
     S.shieldOn[team] = on;
     syncShieldHud();
+    sfx(on ? "shieldUp" : "shatter");
     if (!on) {
       /* the shield shatters into sparks */
       var sd = sideOf(team);
@@ -212,6 +218,7 @@
 
   function contactNow(pl, kind) {
     pl.pose = kind; pl.poseT = 0.55;
+    sfx(kind === "dig" ? "bump" : kind === "set" ? "set" : kind === "attack" ? "spike" : "bump");
     var b = S.ball;
     /* any clean touch by the other team gives the attacker its shield back */
     if (kind !== "block") setShield(opp(pl.team), true);
@@ -261,6 +268,7 @@
     pl.jt = 0; pl.jh = h; pl.jdur = dur; pl.attackJump = !!attack;
     pl.charging = false; pl.crouch = 0;
     if (attack) {
+      sfx("sword");
       setShield(pl.team, false);
       pl.sword = 0.01;
       if (S.hook) S.hook("jump", pl);
@@ -323,6 +331,7 @@
     if (kill) {
       /* straight down into the attacker's front zone, which has no shield */
       S.hitstop = 0.5; S.tint = 1;
+      sfx("block");
       launch(from, [as * rand(0.9, 2.5), BALL_R, clamp(b.p[2] + rand(-0.8, 0.8), -4, 4)], 0.36);
       if (S.hook) S.hook("blocked", bl);
     } else {
@@ -348,6 +357,8 @@
     R.phase = "dead"; R.next = null; S.marker = null;
     S.ball.live = false; S.ball.deadT = 0;
     showCall(key, team || winner);
+    sfx("whistle");
+    if (S.mode === "match" || S.mode === "tut") sfx(winner === "A" ? "win" : "lose");
     if (S.hook && S.hook("point", { winner: winner, key: key }) === true) return;
     if (S.mode !== "match") return;
     later(1.7, function () {
@@ -374,6 +385,7 @@
     }
     if (b.lastKind === "block" && z && z !== b.lastTeam) {
       S.fx.push({ type: "crack", x: p[0], z: p[2], t: 0, dur: 2.4, seed: (Math.random() * 1e6) | 0 });
+      sfx("crack");
       endRally(opp(side), "call.blockIn");
       return;
     }
@@ -383,6 +395,7 @@
   function shieldBounce(team) {
     var b = S.ball;
     S.fx.push({ type: "ripple", x: b.p[0], z: b.p[2], t: 0, dur: 1.2 });
+    sfx("bounce");
     S.flash[team] = 1;
     b.p[1] = 0.45; b.v[1] = 3.4; b.v[0] *= -0.35; b.v[2] *= 0.35;
     var key = b.lastKind === "block" ? "call.blockOut" : "call.shield";
@@ -426,6 +439,7 @@
     else to = [os * (4.2 + power * 3.8), BALL_R, clamp(aim * 3.4 + rand(-0.8, 0.8), -4.2, 4.2)];
     sv.pose = "swing"; sv.poseT = 0.4; sv.jt = 0; sv.jh = 0.3; sv.jdur = 0.45; sv.attackJump = false;
     setShield(sv.team, false);
+    sfx("serve");
     if (S.hook) S.hook("serve", sv);
     launch(from, to, clearNetT(from, to, 1.35 - 0.3 * power));
     S.ball.lastTeam = sv.team; S.ball.lastKind = "serve";
@@ -671,6 +685,7 @@
       b.p[0] = prevX < 0 ? -0.15 : 0.15;
       b.v[0] = -b.v[0] * 0.2; b.v[2] *= 0.5; b.v[1] = Math.min(b.v[1], 0);
       R.next = null; S.marker = null; R.attack = null;
+      sfx("net");
       if (S.hook) S.hook("net", null);
     }
     if ((prevX < 0) !== (b.p[0] < 0)) R.attack = R.attack && R.attack.kind === "spike" ? R.attack : null;
@@ -732,7 +747,7 @@
       if (z && S.shieldOn[z] && (b.lastTeam !== z || b.lastKind === "block")) { shieldBounce(z); return; }
     }
     /* ground */
-    if (b.p[1] <= BALL_R) { b.p[1] = BALL_R; landed(); b.v[1] = Math.abs(b.v[1]) * 0.35; }
+    if (b.p[1] <= BALL_R) { b.p[1] = BALL_R; sfx("land"); landed(); b.v[1] = Math.abs(b.v[1]) * 0.35; }
   }
 
   function aiHit(a) {
@@ -829,6 +844,7 @@
   /* ------------------------------------------------------------ screens */
   var screens = ["title", "story", "pick", "end", "pause"];
   function showScreen(name) {
+    A.music(S.mode === "match" ? "match" : "story");
     screens.forEach(function (s) { $(s).hidden = s !== name; });
     gameEl.classList.toggle("playing", name === null);
   }
@@ -1113,6 +1129,8 @@
   $("btn-quit").addEventListener("click", function () { S.paused = false; toTitle(); });
   $("btn-skip-tut").addEventListener("click", function () { if (S.mode === "tut") pick(); });
 
+  function syncMute() { $("btn-sound").textContent = t(A.isMuted() ? "ui.soundOff" : "ui.soundOn"); }
+  $("btn-sound").addEventListener("click", function () { A.setMuted(!A.isMuted()); syncMute(); A.play("ui"); });
   $("btn-view").addEventListener("click", function () {
     var next = view === "3d" ? "pixel" : "3d";
     try { localStorage.setItem("bbg-view", next); } catch (e) {}
@@ -1144,5 +1162,5 @@
   } else boot();
 
   /* for automated checks */
-  window.BBGame = { S: S, tick: function (sec) { for (var k = 0; k < sec * 60; k++) update(1 / 60); render(0); }, startMatch: startMatch, startTutorial: startTutorial, startStory: startStory, storyScene: storyScene, pick: pick };
+  window.BBGame = { S: S, tick: function (sec) { S.quiet = true; for (var k = 0; k < sec * 60; k++) update(1 / 60); S.quiet = false; render(0); }, startMatch: startMatch, startTutorial: startTutorial, startStory: startStory, storyScene: storyScene, pick: pick };
 })();

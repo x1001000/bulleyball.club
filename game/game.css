@@ -192,3 +192,6 @@ body.touch .keys.desk { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .call, .pixel-btn { transition: none; }
 }
+
+/* the view switch only matters between games; during play it would crowd small screens */
+#game[data-mode="match"] #btn-view, #game[data-mode="tut"] #btn-view { display: none; }

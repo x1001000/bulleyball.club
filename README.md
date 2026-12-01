@@ -121,15 +121,19 @@ sword and drops it. 持劍無盾，棄劍成盾。
 game/index.html      screens: title, prologue, match-length picker, end
 game/game.css        night-only pixel UI, same button style as the homepage
 game/js/i18n.js      zh-Hant / en copy for the game (shares the bb-lang choice)
+game/js/audio.js     synthesised sound effects, music player, mute switch
 game/js/engine.js    renderer: the court3d.js technique, generalised to draw any scene
 game/js/game.js      rules, computer players, input, prologue and three training acts
 game/js/engine3.js   optional real-3D renderer on three.js (WebGL), same interface as engine.js
 game/vendor/         three.js r160.1, pinned and committed so the page needs no CDN
 ```
 
-Two looks, one game: the pixel view (default) and a real-3D view, switched with the button in the
-top corner or `?view=3d`. The choice is remembered per browser. three.js is only downloaded when
-the 3D view is picked, and the page falls back to the pixel view if WebGL is unavailable.
+Two looks, one game: the real-3D view (default) and the pixel view, switched with the button in the
+top corner or `?view=pixel` / `?view=3d`. The choice is remembered per browser. three.js is only
+downloaded for the 3D view, and the page falls back to the pixel view if WebGL is unavailable.
+
+Sound effects are synthesised in `game/js/audio.js` with the Web Audio API (no audio files). Music,
+when added, is one looping file per scene listed in `window.BBG_MUSIC` (`story`, `match`).
 
 How the rule is implemented: a team's shield drops when it serves or jumps to spike, and comes
 back when the other team makes a clean touch (a block touch does not count) or the rally ends.
