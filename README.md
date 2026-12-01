@@ -37,6 +37,7 @@ assets/js/court3d.js    the 3D court: a from-scratch software renderer
 assets/js/app.js        language switch, theme switch, nav, stage wiring
 assets/img/og.png       social preview, rendered from court3d.js itself
 CNAME                   custom domain for GitHub Pages
+game/                   鬥牛盾 Bulleyball Shield, the playable training game (see below)
 ```
 
 ### Features
@@ -109,6 +110,29 @@ also audited numerically: the winner of each point serves the next one (includin
 wrap), every actor is within 0.35 m of the ball at their contact, the ball clears the 2.43 m net on
 every crossing, teammates never come within a metre of each other, no defender is within 1.5 m of
 either dead ball, and both the ball and all four players are continuous across the wrap.
+
+## The game: 鬥牛盾 Bulleyball Shield
+
+`game/` is a single-player 2v2 browser game at **/game/** that teaches the one rule through a
+story: the front zone is the defending side's shield (鬥牛盾), and jumping to attack draws the
+sword and drops it. 持劍無盾，棄劍成盾。
+
+```
+game/index.html      screens: title, prologue, match-length picker, end
+game/game.css        night-only pixel UI, same button style as the homepage
+game/js/i18n.js      zh-Hant / en copy for the game (shares the bb-lang choice)
+game/js/engine.js    renderer: the court3d.js technique, generalised to draw any scene
+game/js/game.js      rules, computer players, input, prologue and three training acts
+```
+
+How the rule is implemented: a team's shield drops when it serves or jumps to spike, and comes
+back when the other team makes a clean touch (a block touch does not count) or the rally ends.
+A ball from the other team coming down into a shielded zone bounces off: out. So a spike blocked
+back into the attacker's own front zone is in, and a block touch that drops into the blocker's
+own front zone is out ("block out", the attacker's point).
+
+`BBGame.tick(seconds)` advances the simulation without waiting for real time, which is how whole
+computer-vs-computer matches and the training script were checked.
 
 ## Editing the copy
 
