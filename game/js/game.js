@@ -844,7 +844,7 @@
   /* ------------------------------------------------------------ screens */
   var screens = ["title", "story", "pick", "end", "pause"];
   function showScreen(name) {
-    A.music(S.mode === "match" ? "match" : "story");
+    A.music(S.mode === "match" || S.mode === "tut" ? "match" : "story");
     screens.forEach(function (s) { $(s).hidden = s !== name; });
     gameEl.classList.toggle("playing", name === null);
   }
