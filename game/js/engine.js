@@ -83,6 +83,7 @@
      field of view in portrait so the court is not cropped on phones */
   Renderer.prototype.resize = function (w, h) {
     this.W = w; this.H = h;
+    this.px = Math.min(w, h) / 216;          /* 1 at the homepage's 216 px, 2 at double resolution */
     this.canvas.width = w; this.canvas.height = h;
     this.K = FOCAL * Math.min(h, w / 1.25) / 2;
     this.ctx.imageSmoothingEnabled = false;
@@ -192,7 +193,7 @@
       var s = this.stars[i];
       var tw = 0.55 + 0.45 * Math.sin(time * 1.6 + s[2] * 21);
       ctx.fillStyle = "rgba(255,255,255," + (tw * (0.3 + s[2] * 0.5)).toFixed(3) + ")";
-      ctx.fillRect((s[0] * W) | 0, (s[1] * H) | 0, 1, 1);
+      ctx.fillRect((s[0] * W) | 0, (s[1] * H) | 0, Math.round(this.px), Math.round(this.px));
     }
   };
 
@@ -384,7 +385,14 @@
 
   /* ------------------------------------------------------ the pond (story) */
   Renderer.prototype.drawPond = function (ctx, sc) {
-    var W = this.W, H = this.H, t = sc.time, i;
+    /* drawn in 216-px-tall units, scaled up to the real canvas */
+    var k = this.px;
+    ctx.setTransform(k, 0, 0, k, 0, 0);
+    this.drawPondScaled(ctx, sc, this.W / k, this.H / k);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+  };
+  Renderer.prototype.drawPondScaled = function (ctx, sc, W, H) {
+    var t = sc.time, i;
     var g = ctx.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, "#05061a"); g.addColorStop(0.45, "#121a44"); g.addColorStop(0.46, "#0a1230");
     g.addColorStop(1, "#040818");
@@ -477,7 +485,7 @@
       ctx.globalAlpha = q.a === undefined ? 1 : clamp(q.a, 0, 1);
       if (q.ball) {
         ctx.fillStyle = "rgba(0,0,16,0.55)";
-        ctx.beginPath(); ctx.arc(q.ball[0], q.ball[1], q.r + 0.9, 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.arc(q.ball[0], q.ball[1], q.r + 0.9 * this.px, 0, 7); ctx.fill();
         ctx.fillStyle = rgb(q.c2);
         ctx.beginPath(); ctx.arc(q.ball[0], q.ball[1], q.r, 0, 7); ctx.fill();
         ctx.fillStyle = rgb(q.c);
@@ -486,7 +494,7 @@
       }
       if (q.g) ctx.globalCompositeOperation = "lighter";
       var col = shaded(q.c, q.k);
-      ctx.fillStyle = col; ctx.strokeStyle = col; ctx.lineWidth = 0.7;
+      ctx.fillStyle = col; ctx.strokeStyle = col; ctx.lineWidth = 0.7 * this.px;
       ctx.beginPath();
       ctx.moveTo(q.s[0][0], q.s[0][1]);
       for (j = 1; j < q.s.length; j++) ctx.lineTo(q.s[j][0], q.s[j][1]);
@@ -501,7 +509,7 @@
     for (i = 0; i < this.lamps.length; i++) {
       var s = this.toScreen(this.lamps[i]);
       if (!s) continue;
-      var r = 24;
+      var r = 24 * this.px;
       var g = ctx.createRadialGradient(s[0], s[1], 0, s[0], s[1], r);
       g.addColorStop(0, "rgba(255,224,150,0.5)");
       g.addColorStop(1, "rgba(255,224,150,0)");

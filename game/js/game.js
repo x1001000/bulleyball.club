@@ -806,8 +806,9 @@
   function resize() {
     var r = gameEl.getBoundingClientRect();
     var asp = r.width / Math.max(1, r.height);
-    if (asp >= 1) R3.resize(Math.min(520, Math.round(216 * asp)), 216);
-    else R3.resize(240, Math.min(520, Math.round(240 / asp)));
+    /* twice the homepage's pixel density: still pixel art, but sharper */
+    if (asp >= 1) R3.resize(Math.min(1040, Math.round(432 * asp)), 432);
+    else R3.resize(480, Math.min(1040, Math.round(480 / asp)));
   }
   window.addEventListener("resize", resize);
 
