@@ -1,7 +1,7 @@
 /* Drive film.html in headless Chromium and write frames.
      node render.js stills 1.5,4.2,9      -> out/still-<t>.jpg
      node render.js video [from] [to] [name]  -> out/<name>.mp4 (film seconds)   */
-const { chromium } = require("/opt/node22/lib/node_modules/playwright");
+const { chromium } = require(process.env.PW || "/opt/node22/lib/node_modules/playwright");
 const http = require("http"), fs = require("fs"), path = require("path"), cp = require("child_process");
 const ROOT = __dirname, OUT = path.join(ROOT, "out");
 fs.mkdirSync(OUT, { recursive: true });
