@@ -235,7 +235,8 @@
        rally 1  A dinks into B's front zone, nobody blocks -> inside 3 m
                 is out, the attacker loses it, point B
        rally 2  A attacks, B blocks it back down into A's own front zone
-                -> it touched a block, the exception applies, point B
+                -> a block doesn't swap attack and defence, so A's own
+                front zone is not out: the ball is in, point B
 
      Between the points a player picks the ball up and returns it to the
      server, so the ball never teleports across the loop.               */
@@ -267,7 +268,7 @@
      A1 keeps the +z lane and A2 the -z lane all the way round, so the
      two of them never cross and never stand on each other. Neither B
      player jumps in rally 1: they let the short ball drop, because
-     inside the 3 m line it is out.                                    */
+     the defending side's front zone is out.                           */
   var KEYS = {
     A1: [[0.0, -4.6, 1.6, 0], [2.7, -3.0, 0.45, 0], [4.2, -3.9, 1.0, 0],
          [6.0, -4.6, 1.6, 0], [7.8, -4.8, 1.8, 0], [10.5, -3.0, 0.55, 0],

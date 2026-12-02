@@ -11,8 +11,12 @@ Basketball grew a pick-up format (台灣俗稱「鬥牛」) out of the full-cour
 did. Bulleyball puts **two or three players a side on a full standard 18 × 9 m court**, plays under
 the **indoor six-a-side rulebook** (not beach rules), and changes exactly one thing:
 
-> A ball landing inside the 3 m line is **out** —
-> unless it landed there after a **successful block**, in which case it is live and judged as normal.
+> **The defending side's front zone is out.**
+> You are the defending side from the other team's touch until your own first touch.
+
+A block is not a touch under the indoor rules, so a block does not swap attack and defence: a ball
+blocked back into the attacker's front zone is in, and one that drops into the blockers' own front
+zone is out (the blockers touched it last). No separate block exception is needed.
 
 Everything else — three touches, rally scoring, net and centre-line faults, how lifts and double
 contacts are judged — follows the indoor rulebook. The court is never shrunk: fewer players cover
@@ -92,8 +96,8 @@ The loop is **two points, both won by B, who therefore serves both** — the rul
 
 1. A dinks into B's front zone and nobody blocks it. Inside the 3 m line is out, so the attacker
    loses the rally: **point B**.
-2. A attacks again, B blocks it straight back down into A's own front zone. This one touched a
-   block, so the exception applies and it is not out: **point B**.
+2. A attacks again, B blocks it straight back down into A's own front zone. A block doesn't swap
+   attack and defence, so A's front zone is not out: the ball is in, **point B**.
 
 The two points go the same way for a reason. A rally decided by the 3 m rule is always lost by the
 attacker, and the attacker is the receiving side — so a short rally is always won by the server.
