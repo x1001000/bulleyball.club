@@ -7,7 +7,7 @@ import fs from "fs";
 const cut = process.argv[2] || "zh", n = NARRATION[cut], dir = `vo/${cut}`;
 fs.mkdirSync(dir, { recursive: true });
 if (process.argv.includes("--tts"))
-  n.lines.forEach((l, i) => execFileSync("/usr/local/bin/python3.13", ["tts.py", l[1], `${dir}/l${i + 1}.mp3`, n.voice, n.rate], { stdio: "inherit" }));
+  n.lines.forEach((l, i) => execFileSync(process.env.PYTHON || "python3", ["tts.py", l[1], `${dir}/l${i + 1}.mp3`, n.voice, n.rate], { stdio: "inherit" }));
 const args = ["-nostdin", "-v", "error", "-y"];
 n.lines.forEach((l, i) => args.push("-i", `${dir}/l${i + 1}.mp3`));
 const f = n.lines.map((l, i) => `[${i}:a]adelay=${Math.round(l[0] * 1000)}:all=1[a${i}]`).join(";") + ";" +

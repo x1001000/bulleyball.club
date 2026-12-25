@@ -23,7 +23,7 @@ export const T = {
   rally2: [14.2, 16.6],   /* rally 2 joins mid-serve: dig, set          */
   block:  [16.6, 20.0],   /* spike into the block, slowed               */
   drop:   [20.0, 22.0],   /* the blocked ball drops                     */
-  rev2:   [22.0, 25.8],   /* exception: off a block it is not out       */
+  rev2:   [22.0, 25.8],   /* blocked back into the attacker zone: in    */
   outro:  [25.8, 31.6]    /* rise to the plan view, end card            */
 };
 
@@ -43,30 +43,30 @@ export function simTime(ft) {
 }
 
 /* the rule, in the club's own words:
-   球落在三米線內算出界，但攔網落在三米線內不算出界。                    */
+   防守方的三米線內是界外。一傳轉守為攻；攔網不算一傳。                  */
 
 /* captions: [film start, film end, zh, en] */
 export const CAPTIONS = [
   [ 0.3,        4.4,          "兩個人，打整座球場", "Two a side. Full court."],
   [ 4.4,        T.dink[0],    "規則照六人制排球", "Standard indoor rules"],
-  [T.dink[0],   T.rev1[0],    "只改一條", "With one change"],
-  [T.rev1[0],   T.rev1[1],    "球落在三米線內，算出界", "Inside the 3 m line is out"],
-  [T.rally2[0], T.rally2[1],  "唯一的例外", "One exception"],
-  [T.block[0],  T.drop[1],    "攔網", "The block"],
-  [T.rev2[0],   T.rev2[1],    "攔網落在三米線內，不算出界", "Off a block, it is not out"]
+  [T.dink[0],   T.rev1[0],    "只加一條", "Plus one rule"],
+  [T.rev1[0],   T.rev1[1],    "防守方的三米線內，是界外", "Inside the defending side's 3 m line is out"],
+  [T.rally2[0], T.rally2[1],  "一傳轉守為攻", "The first pass turns defence into attack"],
+  [T.block[0],  T.drop[1],    "攔網不算一傳", "A block is not a pass"],
+  [T.rev2[0],   T.rev2[1],    "攔回進攻方的三米線內，仍是界內", "Blocked back inside the attacking side's 3 m line is still in"]
 ];
 
 /* narration: per cut, the voice and [film start, text] for each line.
    One audio file per line (vo/<cut>/l<n>.mp3); both cuts keep the same times. */
-const AT = [0.30, 4.70, 8.05, 10.70, 14.40, 16.95, 22.10, 28.30];
+const AT = [0.30, 4.70, 8.05, 10.70, 14.10, 17.10, 22.10, 28.30];
 const LINES = {
   zh: { voice: "zh-TW-HsiaoChenNeural", rate: "+0%", text: [
-    "鬥牛排球，兩個人，打整座球場。", "規則照六人制排球，", "只改一條。", "球落在三米線內，算出界。",
-    "唯一的例外，", "是攔網。", "攔網落在三米線內，不算出界。", "簡單粗暴，攻擊自由。"] },
+    "鬥牛排球，兩個人，打整座球場。", "規則照六人制排球，", "只加一條。", "防守方的三米線內，是界外。",
+    "一傳，轉守為攻。", "攔網，不算一傳。", "攔回進攻方的三米線內，仍是界內。", "簡單粗暴，攻擊自由。"] },
   en: { voice: "en-US-AvaNeural", rate: "+0%", text: [
-    "Bulleyball. Two a side, on a full court.", "Standard indoor rules,", "with one change.",
-    "A ball that lands inside the three-meter line is out.", "One exception:", "the block.",
-    "Off a block, a ball inside the three-meter line is not out.", "Brutally simple. Attack free."] }
+    "Bulleyball. Two a side, on a full court.", "Standard indoor rules,", "plus one rule.",
+    "Inside the defending side's three-meter line is out.", "The first pass turns defence into attack.", "A block is not a pass.",
+    "Blocked back inside the attacking side's three-meter line is still in.", "Brutally simple. Attack free."] }
 };
 export const NARRATION = Object.fromEntries(Object.entries(LINES).map(([k, v]) =>
   [k, { voice: v.voice, rate: v.rate, lines: v.text.map((t, i) => [AT[i], t]) }]));

@@ -21,7 +21,7 @@
   #cap { top: 232px; text-align: center; }
   #cap .zh { font-weight: 900; font-size: 82px; line-height: 1.16; color: #fff; letter-spacing: .02em;
              -webkit-text-stroke: 12px #12121f; paint-order: stroke fill; }
-  #cap .en { margin-top: 14px; font-weight: 700; font-size: 38px; color: #ffc02b; letter-spacing: .01em;
+  #cap .en { max-width: 960px; margin-left: auto; margin-right: auto; text-wrap: balance; margin-top: 14px; font-weight: 700; font-size: 38px; color: #ffc02b; letter-spacing: .01em;
              -webkit-text-stroke: 8px #12121f; paint-order: stroke fill; }
 
   .tag { position: absolute; transform-origin: 50% 100%; text-align: center; white-space: nowrap; }
@@ -618,7 +618,7 @@ const SHOTS = [
   [T.block, (u) => ({ p: mix([5.4, 1.7, -6.2], [3.9, 2.5, -7.0], u), l: mix([-0.5, 2.45, -0.52], [-0.2, 2.6, -0.5], smooth(u)), fov: 36 })],
   /* the blocked ball comes down on A's side, low from A's far sideline */
   [T.drop, (u, st) => ({ p: mix([-5.7, 1.55, 4.3], [-5.0, 1.25, 3.8], u), l: mix(sb(st), [-1.5, 1.0, -0.4], 0.5), fov: 40 })],
-  /* the exception */
+  /* off the block: the attacker zone is not out */
   [T.rev2, (u) => ({ p: mix([-8.6, 7.4, -0.3], [-7.7, 8.5, -0.35], smooth(u)), l: [-1.65, 0, -0.4], fov: 34 })],
   /* rise to the plan view */
   [T.outro, (u) => { const k = ease(clamp(u / 0.28, 0, 1));
