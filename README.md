@@ -12,7 +12,7 @@ did. Bulleyball puts **two or three players a side on a full standard 18 × 9 m 
 the **indoor six-a-side rulebook** (not beach rules), and changes exactly one thing:
 
 > **The defending side's front zone is out.**
-> You are the defending side from the other team's touch until your own first touch.
+> Before your first touch you defend; after it you attack.
 
 A block is not a touch under the indoor rules, so a block does not swap attack and defence: a ball
 blocked back into the attacker's front zone is in, and one that drops into the blockers' own front
