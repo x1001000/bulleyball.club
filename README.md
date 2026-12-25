@@ -9,13 +9,13 @@ rule variant called **鬥牛排球 (Bulleyball)**.
 
 Basketball grew a pick-up format (台灣俗稱「鬥牛」) out of the full-court game; volleyball never
 did. Bulleyball puts **two or three players a side on a full standard 18 × 9 m court**, plays under
-the **indoor six-a-side rulebook** (not beach rules), and changes exactly one thing:
+the **indoor six-a-side rulebook** (not beach rules), and adds exactly one rule:
 
-> **The defending side's front zone is out.**
-> Before your first touch you defend; after it you attack.
+> **Inside the defending side's 3 m line is out.**
+> Before the first pass you are the defending side; after it, the attacking side.
 
-A block is not a touch under the indoor rules, so a block does not swap attack and defence: a ball
-blocked back into the attacker's front zone is in, and one that drops into the blockers' own front
+A block is not a pass (indoor rule 14.4.1: a block contact is not a team hit), so a block does not swap attack and defence: a ball
+blocked back inside the attacking side's 3 m line is still in, and one that drops into the blockers' own front
 zone is out (the blockers touched it last). No separate block exception is needed.
 
 Everything else — three touches, rally scoring, net and centre-line faults, how lifts and double
