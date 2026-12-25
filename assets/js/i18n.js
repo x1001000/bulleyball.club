@@ -73,7 +73,7 @@ window.BB_I18N = {
     "rules.why.p": "三米線本來就畫在每一座標準球場上，不必重新標線。當前後排的界線變成場內外的界線，不僅巧妙地將 Bulleyball 的攻守優勢微調出更好的平衡，也將排球從輪轉規則解放出來！",
     "reel.h": "鬥牛排球規則影片",
     "reel.cta": "看完整版影片",
-    "reel.url": "https://www.instagram.com/reel/DfxQILjB1dt/",
+    "reel.url": "https://www.instagram.com/reel/DhXCN4NB4_i/",
     "reel.img": "assets/img/reel-zh.jpg",
     "reel.close": "關閉影片",
 
@@ -193,7 +193,7 @@ window.BB_I18N = {
     "rules.why.p": "The 3 m line is already painted on every standard court, so there is nothing to mark out. And turning the line between front row and back row into the line between in and out does two things at once: it tunes the balance of attack and defence towards something better, and it frees volleyball from the rotation rules.",
     "reel.h": "Bulleyball rules film",
     "reel.cta": "Watch the full film",
-    "reel.url": "https://www.instagram.com/reel/Dfz118IzMGT/",
+    "reel.url": "https://www.instagram.com/reel/DhXDYuWBV2i/",
     "reel.img": "assets/img/reel-en.jpg",
     "reel.close": "Close video",
 
