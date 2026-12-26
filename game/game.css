@@ -13,6 +13,7 @@
   --accent: #ff7a35;     /* bulleyball orange, night */
   --accent-2: #ffc02b;   /* logo yellow */
   --blue: #5fa2ff;
+  --green: #3ccd78;     /* our team: stands out from the orange court */
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -115,7 +116,7 @@ h2 { font-size: 1.3rem; margin: 0 0 .6em; color: var(--accent); font-weight: 900
 }
 .scorebar.dim .num, .scorebar.dim .to { display: none; }
 .team { display: inline-flex; align-items: center; gap: 7px; }
-.team.a b { color: var(--accent); }
+.team.a b { color: var(--green); }
 .team.b b { color: var(--blue); }
 .num { font-size: 1rem; color: var(--accent-2); min-width: 2ch; text-align: center; }
 .to { font-size: .55rem; color: var(--ink-2); }

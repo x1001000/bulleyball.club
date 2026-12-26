@@ -52,9 +52,9 @@
 
   /* ---------------------------------------------------------- player rig */
   function Player(scene, team) {
-    var col = team === "A" ? 0xe8662a : 0x3f7fd8;
+    var col = team === "A" ? 0x2fbf6a : 0x3f7fd8;
     var shirt = std(col, { roughness: 0.6 });
-    var shorts = std(team === "A" ? 0x2a1a22 : 0x18203a);
+    var shorts = std(team === "A" ? 0x14261c : 0x18203a);
     var skin = std(0xd6a684, { roughness: 0.55 });
     var hair = std(0x1e1820);
     var shoe = std(0xf2f2f2);
