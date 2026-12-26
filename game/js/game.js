@@ -1,13 +1,15 @@
 /* =============================================================
    鬥牛盾 Bulleyball Shield — rules, AI, input, story, training
    Coordinates are metres on a real 18 x 9 m court: net at x = 0,
-   3 m lines at x = ±3. Team A (yours, orange) plays on x < 0,
+   3 m lines at x = ±3. Team A (yours, green) plays on x < 0,
    team B (blue) on x > 0. The camera sits behind team A, so
    "up" on the keyboard means toward the net (+x) and "right"
    means +z.
 
-   The one rule, as the game implements it:
-   - each side's front zone (inside its 3 m line) holds a shield;
+   The one added rule: inside the defending side's 3 m line is out.
+   (Before the first pass you are the defending side; after it, the
+   attacking side. A block is not a first pass.) As the game shows it:
+   - inside each side's 3 m line there is a shield;
    - a team's shield drops the moment it attacks (spike jump or
      serve) and comes back when the other team touches the ball
      (a block touch does not count) or the rally ends;
@@ -16,6 +18,9 @@
    - so a spike blocked back into the attacker's own front zone
      is in, while a block touch that drops into the blocker's own
      (shielded) zone is out: "block out", the attacker's point.
+
+   Like real play, dig-set-attack is not a must: in a match the
+   player can jump and hit the ball back on the 1st or 2nd touch.
    ============================================================= */
 (function () {
   "use strict";
@@ -192,6 +197,7 @@
   /* ------------------------------------------------------------ rally */
   function newRally() {
     S.R = { phase: "live", next: null, ft: 0, block: null, attack: null };
+    if (S.players && S.players[0]) S.players[0].freeAtk = false;
     S.marker = null;
   }
 
@@ -431,8 +437,13 @@
     else later(1.1, function () { if (S.awaitServe === sv) doServe(sv, rand(0.35, 1), 0, false); });
   }
 
+  var freeTipShown = false;
   function doServe(sv, power, aim, long) {
     S.awaitServe = null; setPrompt(null);
+    if (S.mode === "match" && !freeTipShown) {
+      freeTipShown = true; setPrompt("ui.freeAttack");
+      later(6, function () { if (S.promptKey === "ui.freeAttack") setPrompt(null); });
+    }
     var os = -sv.side, from = [sv.x - sv.side * 0.3, 2.7, sv.z], to;
     var r = Math.random();
     if (long) to = [os * rand(9.5, 10.6), BALL_R, rand(-3, 3)];
@@ -529,13 +540,24 @@
     return R && R.phase === "live" && R.next && R.next.kind === "attack" && R.next.actor === pl && !R.next.hit;
   }
 
+  /* in a match the player may attack the 1st or 2nd touch instead of
+     digging or setting it: any dig or set their team has coming that
+     they are at least as close to as the planned player */
+  function freeAttackFor(pl) {
+    var R = S.R, nx = R && R.next;
+    if (S.mode !== "match" || !nx || R.phase !== "live" || nx.team !== pl.team) return false;
+    if (nx.kind !== "dig" && nx.kind !== "set") return false;
+    if (nx.actor === pl) return true;
+    return Math.hypot(pl.x - nx.cp[0], pl.z - nx.cp[2]) <= Math.hypot(nx.actor.x - nx.cp[0], nx.actor.z - nx.cp[2]);
+  }
+
   function pressAction() {
     if (S.paused) return;
     actionDown = true;
     var h = human();
     if (h.jt >= 0) return;
     if (S.awaitServe === h) { h.charging = true; h.chargeT = 0; return; }
-    if (attackPendingFor(h)) { h.charging = true; h.chargeT = 0; return; }
+    if (attackPendingFor(h) || freeAttackFor(h)) { h.charging = true; h.chargeT = 0; return; }
     /* near the net with nothing to hit: a quick block jump */
     if (Math.abs(h.x) < 1.8) { startJump(h, 0.6, 0.72, false); h.pose = "block"; h.poseT = 0.72; }
   }
@@ -551,6 +573,14 @@
       return;
     }
     if (attackPendingFor(h)) startJump(h, 0.55 + 0.45 * c, 0.72 + 0.22 * c, true);
+    else if (freeAttackFor(h)) {
+      startJump(h, 0.55 + 0.45 * c, 0.72 + 0.22 * c, true);
+      h.freeAtk = true;
+      /* their front player tries to get to the net, usually too late */
+      var def = opp(h.team), bs = teamPlayers(def).filter(function (p) { return !p.frozen; });
+      bs.sort(function (a, b) { return Math.abs(a.x) - Math.abs(b.x); });
+      if (S.ai[def] && bs.length && S.blockerOn !== false) S.R.blocker = bs[0];
+    }
     h.charge = c;
   }
 
@@ -693,8 +723,24 @@
     if ((prevX < 0) !== (b.p[0] < 0)) R.attack = R.attack && R.attack.kind === "spike" ? R.attack : null;
 
     /* planned contacts */
-    var nx = R.next;
-    if (nx && nx.kind !== "attack" && R.ft >= nx.tC) {
+    var nx = R.next, hu = human();
+    if (nx && nx.kind !== "attack" && hu.freeAtk) {
+      if (hu.jt < 0) { hu.freeAtk = false; }                     /* landed without touching it */
+      else {
+        var fh = handOf(hu);
+        var fd = Math.hypot(fh[0] - b.p[0], fh[1] - b.p[1], fh[2] - b.p[2]);
+        if (fd < 1.0) {
+          hu.freeAtk = false;
+          var fq = 0.25 + 0.75 * clamp(1 - Math.abs(fh[1] - b.p[1]) / 1.0, 0, 1);
+          hit(hu, clamp((hu.charge || 0.5) * 0.6 + fq * 0.4, 0, 1),
+              Math.abs(input.z) > 0.35 ? Math.sign(input.z) : 0, input.x < -0.5 ? "tip" : "spike", fq);
+          nx = null;
+        }
+      }
+    }
+    /* still loading when the ball arrives: play it the normal way */
+    if (nx && nx.kind !== "attack" && hu.charging && R.ft >= nx.tC) { hu.charging = false; hu.crouch = 0; }
+    if (nx && nx.kind !== "attack" && R.ft >= nx.tC && !hu.freeAtk) {
       var cands = teamPlayers(nx.team).filter(function (p) {
         if (p.frozen || p.jt >= 0) return false;
         if (nx.kind === "dig" && nx.fail && p === nx.actor) return false;
@@ -713,6 +759,9 @@
       } else { S.marker = null; if (S.hook) S.hook("miss", nx); }
     }
     nx = R.next;
+    if (nx && nx.kind !== "attack" && hu.freeAtk && R.ft >= nx.tC && b.v[1] < 0 && b.p[1] < 1.1) {
+      R.next = null; S.marker = null;
+    }
     if (nx && nx.kind === "attack" && !nx.hit) {
       var a = nx.actor;
       if (!a.human) {
