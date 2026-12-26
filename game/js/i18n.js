@@ -4,7 +4,7 @@
    ============================================================= */
 window.BBG_I18N = {
   zh: {
-    "meta.title": "鬥牛盾：劍潭 ｜ 鬥牛排球",
+    "meta.title": "劍潭夜光：鬥牛盾 ｜ 鬥牛排球",
     "ui.lang": "中／EN",
     "ui.view3d": "3D 畫面",
     "ui.soundOn": "音效：開",
@@ -40,7 +40,7 @@ window.BBG_I18N = {
     "ui.freeAttack.touch": "不一定要接、舉、攻：球夠高時，第一或第二次觸球就能按住右半邊起跳，直接扣回去。",
 
     "title.kicker": "鬥牛排球 2v2 前導模擬訓練場",
-    "title.name": "鬥牛盾：劍潭",
+    "title.name": "劍潭夜光：鬥牛盾",
     "title.motto": "持劍無盾　棄劍成盾",
     "title.story": "看前導故事",
 
@@ -103,7 +103,7 @@ window.BBG_I18N = {
     "end.site": "認識鬥牛排球"
   },
   en: {
-    "meta.title": "Bulleyball Shield: Jiantan | Bulleyball",
+    "meta.title": "Jiantan Nightglow: Bulleyball Shield | Bulleyball",
     "ui.lang": "中／EN",
     "ui.view3d": "3D view",
     "ui.soundOn": "Sound: on",
@@ -139,7 +139,7 @@ window.BBG_I18N = {
     "ui.freeAttack.touch": "No need to always dig, set, then attack: when the ball is high enough, hold the right half on the 1st or 2nd touch to jump and hit it straight back.",
 
     "title.kicker": "Bulleyball 2v2 training simulator",
-    "title.name": "Bulleyball Shield: Jiantan",
+    "title.name": "Jiantan Nightglow: Bulleyball Shield",
     "title.motto": "Draw the sword, lose the shield",
     "title.story": "Watch the prologue",
 
