@@ -1194,6 +1194,7 @@
   $("story-skip").addEventListener("click", startTutorial);
   $("btn-15").addEventListener("click", function () { startMatch(15); });
   $("btn-25").addEventListener("click", function () { startMatch(25); });
+  $("btn-pick-back").addEventListener("click", toTitle);
   $("btn-again").addEventListener("click", pick);
   $("btn-pause").addEventListener("click", function () { if (S.mode === "match" || S.mode === "tut") togglePause(); });
   $("btn-resume").addEventListener("click", togglePause);
