@@ -94,8 +94,17 @@ h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); margin: 0 0 .3em; color: var(--accen
 [lang="en"] h1 { font-size: clamp(.95rem, 3.4vw, 1.35rem); line-height: 1.5; }
 h2 { font-size: 1.3rem; margin: 0 0 .6em; color: var(--accent); font-weight: 900; }
 [lang="en"] h2 { font-size: .85rem; line-height: 1.6; }
-.motto { font-size: 1.15rem; font-weight: 700; margin: 0 0 1.2em; }
-[lang="en"] .motto { font-size: 1rem; }
+/* the motto as a quoted line in a brush face, set between two thin rules */
+.motto { display: flex; align-items: center; justify-content: center; gap: .8em; margin: .2em auto 1.3em; max-width: 30em; }
+.motto::before, .motto::after { content: ""; flex: 1; max-width: 3.2em; height: 1px; background: rgba(242, 238, 252, .35); }
+.motto .brush {
+  font-family: "LXGW WenKai TC", "Kaiti TC", "BiauKai", "DFKai-SB", serif; font-weight: 700;
+  font-size: 1.12rem; letter-spacing: .22em; white-space: pre; color: #e9e1cf;
+}
+[lang="en"] .motto .brush { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400; font-size: .98rem; letter-spacing: .03em; white-space: normal; }
+#title .title-kicker { font-size: .78rem; letter-spacing: .12em; }
+[lang="zh-Hant"] #title .title-kicker { font-family: "Noto Sans TC", system-ui, sans-serif; font-weight: 700; }
+[lang="en"] #title .title-kicker { font-size: .62rem; line-height: 1.6; }
 .card p { line-height: 1.75; margin: 0 0 1em; }
 .story .card p#story-p { font-size: 1.02rem; min-height: 5.2em; }
 .btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: .4em; }
