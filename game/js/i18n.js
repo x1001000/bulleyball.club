@@ -39,9 +39,9 @@ window.BBG_I18N = {
     "ui.freeAttack": "不一定要接、舉、攻：球夠高時，第一或第二次觸球就能按住空白鍵起跳，直接扣回去。",
     "ui.freeAttack.touch": "不一定要接、舉、攻：球夠高時，第一或第二次觸球就能按住右半邊起跳，直接扣回去。",
 
-    "title.kicker": "鬥牛排球 ・ 前導模擬訓練場",
+    "title.kicker": "鬥牛排球 2v2 前導模擬訓練場",
     "title.name": "鬥牛盾：劍潭",
-    "title.motto": "持劍無盾，棄劍成盾。",
+    "title.motto": "持劍無盾　棄劍成盾",
     "title.story": "看前導故事",
 
     "story.1.h": "沉劍",
@@ -138,9 +138,9 @@ window.BBG_I18N = {
     "ui.freeAttack": "No need to always dig, set, then attack: when the ball is high enough, hold Space on the 1st or 2nd touch to jump and hit it straight back.",
     "ui.freeAttack.touch": "No need to always dig, set, then attack: when the ball is high enough, hold the right half on the 1st or 2nd touch to jump and hit it straight back.",
 
-    "title.kicker": "Bulleyball · Training simulator",
+    "title.kicker": "Bulleyball 2v2 training simulator",
     "title.name": "Bulleyball Shield: Jiantan",
-    "title.motto": "Draw the sword, lose the shield.",
+    "title.motto": "Draw the sword, lose the shield",
     "title.story": "Watch the prologue",
 
     "story.1.h": "The sunken sword",

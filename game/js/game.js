@@ -1192,6 +1192,10 @@
     else startTutorial();
   });
   $("story-skip").addEventListener("click", startTutorial);
+  $("story-back").addEventListener("click", function () {
+    if (S.storyIdx > 0) storyScene(S.storyIdx - 1);
+    else toTitle();
+  });
   $("btn-15").addEventListener("click", function () { startMatch(15); });
   $("btn-25").addEventListener("click", function () { startMatch(25); });
   $("btn-pick-back").addEventListener("click", toTitle);

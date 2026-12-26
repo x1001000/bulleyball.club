@@ -11,6 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<!-- brush font, only the glyphs of the motto and the seal -->
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&text=%E6%8C%81%E5%8A%8D%E7%84%A1%E7%9B%BE%E6%A3%84%E6%88%90%E9%AC%A5%E7%89%9B&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="game.css">
 </head>
 <body>
@@ -50,9 +52,9 @@
   <!-- title -->
   <section id="title" class="screen">
     <div class="card">
-      <p class="kicker" data-i18n="title.kicker">鬥牛排球 ・ 前導模擬訓練場</p>
+      <p class="kicker title-kicker" data-i18n="title.kicker">鬥牛排球 2v2 前導模擬訓練場</p>
       <h1 data-i18n="title.name">鬥牛盾：劍潭</h1>
-      <p class="motto" data-i18n="title.motto">持劍無盾，棄劍成盾。</p>
+      <div class="motto"><span class="brush" data-i18n="title.motto">持劍無盾　棄劍成盾</span><span class="seal" aria-hidden="true"><b>鬥</b><b>牛</b></span></div>
       <div class="btns">
         <button id="btn-story" class="pixel-btn primary" data-i18n="title.story">看前導故事</button>
         <button id="btn-tut" class="pixel-btn" data-i18n="ui.tutorial">從教學開始</button>
@@ -70,6 +72,7 @@
       <p id="story-p"></p>
       <div class="btns">
         <button id="story-next" class="pixel-btn primary" data-i18n="ui.next">繼續</button>
+        <button id="story-back" class="pixel-btn small" data-i18n="ui.back">返回</button>
         <button id="story-skip" class="pixel-btn small" data-i18n="ui.skip">跳過</button>
       </div>
     </div>
