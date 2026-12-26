@@ -102,7 +102,7 @@ h2 { font-size: 1.3rem; margin: 0 0 .6em; color: var(--accent); font-weight: 900
   font-size: 1.12rem; letter-spacing: .22em; white-space: pre; color: #e9e1cf;
 }
 [lang="en"] .motto .brush { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400; font-size: .98rem; letter-spacing: .03em; white-space: normal; }
-#title .title-kicker { font-size: .95rem; letter-spacing: .12em; }
+#title .title-kicker { font-size: .78rem; letter-spacing: .12em; }
 [lang="zh-Hant"] #title .title-kicker { font-family: "Noto Sans TC", system-ui, sans-serif; font-weight: 700; }
 [lang="en"] #title .title-kicker { font-size: .62rem; line-height: 1.6; }
 .card p { line-height: 1.75; margin: 0 0 1em; }
