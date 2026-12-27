@@ -326,6 +326,76 @@ a { color: inherit; }
   padding: .35em .6em; font-size: .6rem;
 }
 
+.path-link {
+  display: inline-block; margin-top: .9rem; color: var(--ink);
+  font-size: .92rem; font-weight: 700;
+  text-decoration: underline; text-decoration-color: var(--accent);
+  text-decoration-thickness: 3px; text-underline-offset: .3em;
+}
+@media (hover: hover) { .path-link:hover { color: var(--accent); } }
+
+/* ---------- legend: the hidden way into /game/ ----------
+   Closed, only the shield shows, sitting on the line between two sections.
+   The band uses fixed night colours, not theme variables: it is Jiantan
+   pond, and stays dark on a daytime page. The art is a prologue frame. */
+.legend { position: relative; scroll-margin-top: 6.5rem; }
+.legend summary {
+  position: absolute; z-index: 2; left: 50%; top: -2px; transform: translate(-50%, -50%);
+  display: grid; place-items: center; width: 56px; height: 56px;
+  cursor: pointer; list-style: none;
+}
+.legend summary::-webkit-details-marker { display: none; }
+.legend summary .rim { fill: var(--edge); }
+/* the glow is a yellow fluorescent halo around the orange shield, on the same beat
+   as the core lighting up */
+.legend summary svg { overflow: visible; animation: shield-halo 5s ease-in-out infinite; }
+.legend summary .core { fill: #4a3f55; animation: shield-core 5s ease-in-out infinite; }
+.legend[open] summary svg { animation: none; filter: drop-shadow(0 0 3px #ffe600) drop-shadow(0 0 9px #ffd000); }
+.legend[open] summary .core { animation: none; fill: #ff7a35; }
+@media (hover: hover) {
+  .legend summary:hover svg { animation: none; filter: drop-shadow(0 0 3px #ffe600) drop-shadow(0 0 9px #ffd000); }
+  .legend summary:hover .core { animation: none; fill: #ff7a35; }
+}
+@keyframes shield-core { 0%, 50%, 100% { fill: #4a3f55; } 75% { fill: #ff7a35; } }
+@keyframes shield-halo {
+  0%, 50%, 100% { filter: drop-shadow(0 0 0 rgba(255, 230, 0, 0)) drop-shadow(0 0 0 rgba(255, 208, 0, 0)); }
+  75% { filter: drop-shadow(0 0 4px #ffe600) drop-shadow(0 0 13px #ffd000); }
+}
+.legend-band {
+  position: relative; overflow: hidden; background: #01010f; color: #f2eefc;
+  border-bottom: 4px solid var(--edge);
+  animation: portal-open .5s steps(10);
+}
+@keyframes portal-open { from { clip-path: inset(0 50% 100% 50%); } to { clip-path: inset(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .legend summary svg, .legend summary .core, .legend-band { animation: none; }
+}
+.legend .wrap { position: relative; padding-block: clamp(3.5rem, 8vw, 6rem); }
+.legend-copy { max-width: 27rem; }
+.legend-art {
+  position: absolute; right: 0; top: 0; width: min(64%, 1240px); height: 100%;
+  object-fit: cover; object-position: 45% 60%;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 35%);
+  mask-image: linear-gradient(to right, transparent, #000 35%);
+}
+.legend-name { margin: 0 0 .9rem; font-size: 1rem; font-weight: 700; letter-spacing: .06em; }
+[lang="en"] .legend-name { font-size: .92rem; letter-spacing: 0; }
+.legend h2 { font-size: clamp(1.5rem, 3.6vw, 2.1rem); line-height: 1.4; margin: 0 0 .6em; }
+[lang="en"] .legend h2 { font-size: clamp(1.05rem, 2.4vw, 1.35rem); line-height: 1.5; }
+.legend p { color: #c9c3e2; }
+.legend .legend-name { color: #ffc02b; }
+.legend .pixel-btn { margin-top: .8rem; font-size: .85rem; border-color: #000010; box-shadow: 5px 5px 0 rgba(0, 0, 16, .95); }
+.legend .legend-note { margin: 1.3rem 0 0; font-size: .85rem; color: #a49dc4; }
+/* phones: the shield on top, the words below it on plain night */
+@media (max-width: 760px) {
+  .legend-art {
+    position: static; display: block; width: 100%; height: 11.5rem;
+    -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent);
+    mask-image: linear-gradient(to bottom, #000 65%, transparent);
+  }
+  .legend .wrap { padding-top: 1rem; }
+}
+
 /* ---------- spirit list ---------- */
 .spirit-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.2rem; }
 .spirit-list li {

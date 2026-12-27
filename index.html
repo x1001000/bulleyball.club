@@ -284,6 +284,31 @@
   </div>
 </section>
 
+<!-- ══════════════ LEGEND (hidden way into /game/) ══════════════ -->
+<!-- an easter egg: closed, it is only a small shield on the line between two
+     sections and takes no room. A plain <details>, so it works without JS.
+     Open, it is always night, in both themes: a doorway to another place -->
+<details class="legend" id="legend">
+  <summary data-i18n-attr="aria-label:legend.name" aria-label="鬥牛盾起源：劍潭">
+    <svg viewBox="0 0 11 13" width="33" height="39" shape-rendering="crispEdges" aria-hidden="true">
+      <path class="rim" d="M0 0h11v8h-1v2h-1v1h-1v1h-1v1h-3v-1h-1v-1h-1v-1h-1v-2h-1z"/>
+      <path class="core" d="M2 2h7v5h-1v2h-1v1h-1v1h-1v-1h-1v-1h-1v-2h-1z"/>
+    </svg>
+  </summary>
+  <div class="legend-band">
+    <img class="legend-art" src="assets/img/jiantan.jpg" width="1240" height="700" alt="" loading="lazy">
+    <div class="wrap">
+      <div class="legend-copy">
+        <p class="legend-name" data-i18n="legend.name">鬥牛盾起源：劍潭</p>
+        <h2 data-i18n="legend.h">這條規則，還有一個傳說</h2>
+        <p data-i18n="legend.p">三百多年前，一把劍沉進了劍潭。後來，防守方的三米線內，有了一面盾。</p>
+        <a class="pixel-btn primary" href="game/" data-i18n="legend.cta">進入劍潭</a>
+        <p class="legend-note" data-i18n="legend.note">3D 前導模擬訓練場 ・ 手機、電腦都能進</p>
+      </div>
+    </div>
+  </div>
+</details>
+
 <!-- ══════════════ WHAT CHANGES ══════════════ -->
 <section id="effect" class="section">
   <div class="wrap">
@@ -315,7 +340,7 @@
       <li>
         <span class="spirit-num latin">04</span>
         <div>
-          <h4 data-i18n="effect.c4.h">要守的範圍其實變小了</h4>
+          <h4 data-i18n="effect.c4.h">要守的範圍變小了</h4>
           <p data-i18n="effect.c4.p">三米線內不必再防守，兩三個人真正要顧的只剩後場那 54 平方公尺，而不是整整 81 平方公尺。</p>
         </div>
       </li>
@@ -335,7 +360,7 @@
     <h2 class="section-title" data-i18n="join.title">一起推廣</h2>
 
     <div class="cards three">
-      <article class="card path"><span class="path-num latin">A</span><h3 data-i18n="join.j1.h">試打一局</h3><p data-i18n="join.j1.p">找三個人佔一個場（或五個，打 3v3），用這條規則打一局。其他規則完全不用改。</p></article>
+      <article class="card path"><span class="path-num latin">A</span><h3 data-i18n="join.j1.h">試打一局</h3><p data-i18n="join.j1.p">找三個人佔一個場（或五個，打 3v3），用這條規則打一局。其他規則完全不用改。</p><a class="path-link" href="game/" data-i18n="join.j1.link">還湊不到人？先進劍潭練練</a></article>
       <article class="card path"><span class="path-num latin">B</span><h3 data-i18n="join.j2.h">回饋結果</h3><p data-i18n="join.j2.p">比賽變得更好看還是更難打？哪裡卡住了？需要調整什麼？你的實戰經驗就是這條規則的下一個版本。</p></article>
       <article class="card path"><span class="path-num latin">C</span><h3 data-i18n="join.j3.h">把牛排講出去</h3><p data-i18n="join.j3.p">告訴你的球隊、系隊、社團與球友。一項運動能不能長出來，取決於有多少人願意試第一場。</p></article>
     </div>
