@@ -284,20 +284,30 @@
   </div>
 </section>
 
-<!-- ══════════════ LEGEND (way into /game/) ══════════════ -->
-<!-- always night, in both themes: it is a doorway to another place -->
-<section class="legend" aria-labelledby="legend-h">
-  <img class="legend-art" src="assets/img/jiantan.jpg" width="1240" height="700" alt="" loading="lazy">
-  <div class="wrap">
-    <div class="legend-copy">
-      <p class="legend-name" data-i18n="legend.name">鬥牛盾起源：劍潭</p>
-      <h2 id="legend-h" data-i18n="legend.h">這條規則，還有一個傳說</h2>
-      <p data-i18n="legend.p">三百多年前，一把劍沉進了劍潭。後來，防守方的三米線內，有了一面盾。</p>
-      <a class="pixel-btn primary" href="game/" data-i18n="legend.cta">進入劍潭</a>
-      <p class="legend-note" data-i18n="legend.note">3D 前導模擬訓練場 ・ 手機、電腦都能進</p>
+<!-- ══════════════ LEGEND (hidden way into /game/) ══════════════ -->
+<!-- an easter egg: closed, it is only a small shield on the line between two
+     sections and takes no room. A plain <details>, so it works without JS.
+     Open, it is always night, in both themes: a doorway to another place -->
+<details class="legend" id="legend">
+  <summary data-i18n-attr="aria-label:legend.name" aria-label="鬥牛盾起源：劍潭">
+    <svg viewBox="0 0 11 13" width="33" height="39" shape-rendering="crispEdges" aria-hidden="true">
+      <path class="rim" d="M0 0h11v8h-1v2h-1v1h-1v1h-1v1h-3v-1h-1v-1h-1v-1h-1v-2h-1z"/>
+      <path class="core" d="M2 2h7v5h-1v2h-1v1h-1v1h-1v-1h-1v-1h-1v-2h-1z"/>
+    </svg>
+  </summary>
+  <div class="legend-band">
+    <img class="legend-art" src="assets/img/jiantan.jpg" width="1240" height="700" alt="" loading="lazy">
+    <div class="wrap">
+      <div class="legend-copy">
+        <p class="legend-name" data-i18n="legend.name">鬥牛盾起源：劍潭</p>
+        <h2 data-i18n="legend.h">這條規則，還有一個傳說</h2>
+        <p data-i18n="legend.p">三百多年前，一把劍沉進了劍潭。後來，防守方的三米線內，有了一面盾。</p>
+        <a class="pixel-btn primary" href="game/" data-i18n="legend.cta">進入劍潭</a>
+        <p class="legend-note" data-i18n="legend.note">3D 前導模擬訓練場 ・ 手機、電腦都能進</p>
+      </div>
     </div>
   </div>
-</section>
+</details>
 
 <!-- ══════════════ WHAT CHANGES ══════════════ -->
 <section id="effect" class="section">

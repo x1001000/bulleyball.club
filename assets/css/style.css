@@ -334,12 +334,30 @@ a { color: inherit; }
 }
 @media (hover: hover) { .path-link:hover { color: var(--accent); } }
 
-/* ---------- legend: the way into /game/ ----------
-   Fixed night colours, not theme variables: the band is Jiantan pond, and
-   it stays dark on a daytime page. The art is a frame from the prologue. */
-.legend {
+/* ---------- legend: the hidden way into /game/ ----------
+   Closed, only the shield shows, sitting on the line between two sections.
+   The band uses fixed night colours, not theme variables: it is Jiantan
+   pond, and stays dark on a daytime page. The art is a prologue frame. */
+.legend { position: relative; scroll-margin-top: 6.5rem; }
+.legend summary {
+  position: absolute; z-index: 2; left: 50%; top: -2px; transform: translate(-50%, -50%);
+  display: grid; place-items: center; width: 56px; height: 56px;
+  cursor: pointer; list-style: none;
+}
+.legend summary::-webkit-details-marker { display: none; }
+.legend summary .rim { fill: var(--edge); }
+.legend summary .core { fill: #4a3f55; animation: shield-breath 5s steps(6) infinite; }
+.legend[open] summary .core { fill: #ff7a35; animation: none; }
+@media (hover: hover) { .legend summary:hover .core { fill: #ff7a35; animation: none; } }
+@keyframes shield-breath { 0%, 55%, 100% { fill: #4a3f55; } 78% { fill: #ff7a35; } }
+.legend-band {
   position: relative; overflow: hidden; background: #01010f; color: #f2eefc;
   border-bottom: 4px solid var(--edge);
+  animation: portal-open .5s steps(10);
+}
+@keyframes portal-open { from { clip-path: inset(0 50% 100% 50%); } to { clip-path: inset(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .legend summary .core, .legend-band { animation: none; }
 }
 .legend .wrap { position: relative; padding-block: clamp(3.5rem, 8vw, 6rem); }
 .legend-copy { max-width: 27rem; }
@@ -360,7 +378,7 @@ a { color: inherit; }
 /* phones: the shield on top, the words below it on plain night */
 @media (max-width: 760px) {
   .legend-art {
-    position: static; display: block; width: 100%; height: 15rem;
+    position: static; display: block; width: 100%; height: 11.5rem;
     -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent);
     mask-image: linear-gradient(to bottom, #000 65%, transparent);
   }

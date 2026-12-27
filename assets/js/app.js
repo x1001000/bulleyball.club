@@ -153,6 +153,17 @@
     });
   }
 
+  /* ---------------- legend ----------------
+     Opening is plain <details>; this only scrolls the band into view and
+     keeps the shield just below the header, so it can be closed again.  */
+  function bootLegend() {
+    var d = document.getElementById("legend");
+    if (!d) return;
+    d.addEventListener("toggle", function () {
+      if (d.open) d.scrollIntoView({ block: "start" });
+    });
+  }
+
   /* ---------------- wiring ---------------- */
   document.addEventListener("DOMContentLoaded", function () {
     bootStage();
@@ -189,6 +200,7 @@
     }
 
     bootReel();
+    bootLegend();
 
     var year = document.getElementById("year");
     if (year) year.textContent = new Date().getFullYear();
