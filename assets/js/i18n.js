@@ -77,6 +77,12 @@ window.BB_I18N = {
     "reel.img": "assets/img/reel-zh.jpg",
     "reel.close": "關閉影片",
 
+    "legend.name": "鬥牛盾起源：劍潭",
+    "legend.h": "這條規則，還有一個傳說",
+    "legend.p": "三百多年前，一把劍沉進了劍潭。後來，防守方的三米線內，有了一面盾。",
+    "legend.cta": "進入劍潭",
+    "legend.note": "3D 前導模擬訓練場 ・ 手機、電腦都能進",
+
     "effect.title": "這條規則改變了什麼",
     "effect.c1.h": "小把戲沒用了",
     "effect.c1.p": "吊球、輕推、擦網球，落進防守方的三米線內就是出界。想得分，就靠真本事把球打進後場。",
@@ -92,6 +98,7 @@ window.BB_I18N = {
     "join.title": "一起推廣",
     "join.j1.h": "試打一局",
     "join.j1.p": "找三個人佔一個場（或五個，打 3v3），用這條規則打一局。其他規則完全不用改。",
+    "join.j1.link": "還湊不到人？先進劍潭練練",
     "join.j2.h": "回饋結果",
     "join.j2.p": "比賽變得更好看還是更難打？哪裡卡住了？需要調整什麼？你的實戰經驗就是這條規則的下一個版本。",
     "join.j3.h": "把牛排講出去",
@@ -197,6 +204,12 @@ window.BB_I18N = {
     "reel.img": "assets/img/reel-en.jpg",
     "reel.close": "Close video",
 
+    "legend.name": "Bulleyball Shield Origins: Jiantan",
+    "legend.h": "The rule has a legend, too",
+    "legend.p": "Over three hundred years ago, a sword sank into Jiantan pond. In time, a shield rose inside the defending side's 3 m line.",
+    "legend.cta": "Enter Jiantan",
+    "legend.note": "3D training simulator · Phone or computer",
+
     "effect.title": "What the rule changes",
     "effect.c1.h": "No more little tricks",
     "effect.c1.p": "Dinks, tips and net-cord dribblers that drop inside the defending side's 3 m line are out. To score, you have to earn it by hitting into the back court.",
@@ -212,6 +225,7 @@ window.BB_I18N = {
     "join.title": "Take part",
     "join.j1.h": "Play one set",
     "join.j1.p": "Grab three people and a court (or five, for 3v3) and play a set under the rule. Change nothing else.",
+    "join.j1.link": "Short of players? Train in Jiantan first",
     "join.j2.h": "Feedback",
     "join.j2.p": "Better to watch, or just harder to play? Where did it break down? What needs adjusting? Your court time is what the next version of this rule is made of.",
     "join.j3.h": "Pass it on",

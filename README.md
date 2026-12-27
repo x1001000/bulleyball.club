@@ -36,10 +36,11 @@ A static site. No build step, no framework, no runtime dependencies.
 ```
 index.html              all page content (Chinese inline as the no-JS default)
 assets/css/style.css    pixel-arcade styling; day/night palettes as CSS custom properties
-assets/js/i18n.js       the entire bilingual copy deck (zh-Hant / en), 113 keys
+assets/js/i18n.js       the entire bilingual copy deck (zh-Hant / en), 111 keys
 assets/js/court3d.js    the 3D court: a from-scratch software renderer
 assets/js/app.js        language switch, theme switch, nav, stage wiring
 assets/img/og.png       social preview, rendered from court3d.js itself
+assets/img/jiantan.jpg  the homepage's way into game/: a frame from the game's prologue
 CNAME                   custom domain for GitHub Pages
 game/                   鬥牛盾 Bulleyball Shield, the playable training game (see below)
 ```
