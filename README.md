@@ -139,7 +139,7 @@ downloaded for the 3D view, and the page falls back to the pixel view if WebGL i
 
 Sound effects are synthesised in `game/js/audio.js` with the Web Audio API (no audio files). Music is
 one looping file per scene, listed in `window.BBG_MUSIC` in `game/index.html`: `game/audio/story.mp3`
-(title and prologue) and `game/audio/match.mp3` (training and matches), made by Phil with Suno and
+(title and prologue) and `game/audio/match.mp3` (training and matches), made by Phil with Gemini and
 re-encoded to 96 kbps with a short fade at each end so the loop doesn't click.
 
 How the rule is implemented: a team's shield drops when it serves or jumps to spike, and comes
